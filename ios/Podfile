@@ -49,9 +49,7 @@ target 'COVIDSafePaths' do
   pod 'Google-Maps-iOS-Utils'
 
 
-  pod 'RNGestureHandler', :path => '../node_modules/react-native-gesture-handler'
 
-  pod 'RNReanimated', :path => '../node_modules/react-native-reanimated'
 
   target 'COVIDSafePathsTests' do
     inherit! :search_paths

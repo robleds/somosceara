@@ -88,7 +88,7 @@ DEPENDENCIES
   cocoapods (= 1.9.1)
 
 RUBY VERSION
-   ruby 2.6.3p62
+   ruby 2.7.1p83
 
 BUNDLED WITH
    2.1.4
