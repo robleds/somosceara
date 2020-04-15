@@ -1,4 +1,4 @@
-package org.pathcheck.covidsafepaths;
+package org.pathcheck.somosceara;
 
 import android.os.Bundle;
 import com.facebook.react.ReactActivity;
@@ -21,7 +21,7 @@ public class MainActivity extends ReactActivity {
    */
   @Override
   protected String getMainComponentName() {
-    return "COVIDSafePaths";
+    return "Somos Ceará";
   }
 
   @Override
