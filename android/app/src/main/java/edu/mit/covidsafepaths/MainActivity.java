@@ -21,7 +21,7 @@ public class MainActivity extends ReactActivity {
    */
   @Override
   protected String getMainComponentName() {
-    return "Somos Ceará";
+    return "SomosCeara";
   }
 
   @Override
