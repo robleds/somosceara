@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "COVIDSafePathsLogo.png",
+      "filename" : "SomosCearaLogo.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "COVIDSafePathsLogo@2x.png",
+      "filename" : "SomosCearaLogo@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "COVIDSafePathsLogo@3x.png",
+      "filename" : "SomosCearaLogo@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

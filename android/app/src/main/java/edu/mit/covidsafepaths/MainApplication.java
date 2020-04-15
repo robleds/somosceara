@@ -1,4 +1,4 @@
-package org.pathcheck.covidsafepaths;
+package org.pathcheck.somosceara;
 
 import android.app.Application;
 import android.content.Context;
