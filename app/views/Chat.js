@@ -2,6 +2,7 @@ import React from 'react';
 import { WebView } from 'react-native-webview';
 
 const Chat = () => {
+  return <WebView source={{ uri: 'https://49d0a1cc.ngrok.io' }} />;
   return (
     <WebView
       source={{
