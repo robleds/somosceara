@@ -1,10 +1,4 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- * @flow
- */
+import 'react-native-get-random-values';
 
 import React, { useEffect } from 'react';
 import { MenuProvider } from 'react-native-popup-menu';
@@ -12,7 +6,7 @@ import SplashScreen from 'react-native-splash-screen';
 
 import Entry from './app/Entry';
 
-const App: () => React$Node = () => {
+const App = () => {
   useEffect(() => {
     SplashScreen.hide();
   }, []);
