@@ -1,14 +1,17 @@
 import AsyncStorage from '@react-native-community/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import { RectButton } from 'react-native-gesture-handler';
 
 import safePaths from '../assets/images/safePaths.png';
 import safePathsActivated from '../assets/images/safePathsActivated.png';
+import DeactivateModal from '../components/DeactivateModal';
 import Space from '../components/Space';
 
 const SafePaths = () => {
   const [isActivated, setIsActivated] = useState(false);
+  const [modalIsOpen, setModalIsOpen] = useState(false);
   const navigation = useNavigation();
 
   const handleActivateLocation = useCallback(async () => {
@@ -21,6 +24,7 @@ const SafePaths = () => {
   const handleDeactivateLocation = useCallback(async () => {
     await AsyncStorage.removeItem('activated');
     setIsActivated(false);
+    setModalIsOpen(false);
   }, []);
 
   useEffect(() => {
@@ -33,6 +37,12 @@ const SafePaths = () => {
 
   return (
     <View style={styles.container}>
+      {modalIsOpen && (
+        <DeactivateModal
+          handleDeactivateLocation={handleDeactivateLocation}
+          close={() => setModalIsOpen(false)}
+        />
+      )}
       <Image
         source={isActivated ? safePathsActivated : safePaths}
         style={styles.image}
@@ -46,11 +56,11 @@ const SafePaths = () => {
           : 'Seja notificado se vocẽ cruzar o caminho de alguém diagnosticado positivo para COVID-19 e contribua com um projeto que salva vidas'}
       </Text>
       <Space height={40} />
-      <TouchableOpacity onPress={() => navigation.navigate('Terms')}>
+      <RectButton onPress={() => navigation.navigate('Terms')}>
         <Text style={styles.terms}>TERMOS DE USO</Text>
-      </TouchableOpacity>
+      </RectButton>
       <Space height={40} />
-      <TouchableOpacity
+      <RectButton
         style={isActivated ? styles.activatedButton : styles.activateButton}
         onPress={handleActivateLocation}>
         <Text
@@ -59,13 +69,13 @@ const SafePaths = () => {
           }>
           {isActivated ? 'ATIVADO' : 'ATIVAR LOCALIZAÇÃO'}
         </Text>
-      </TouchableOpacity>
+      </RectButton>
       {isActivated && (
         <>
           <Space height={30} />
-          <TouchableOpacity onPress={handleDeactivateLocation}>
+          <RectButton onPress={() => setModalIsOpen(true)}>
             <Text style={styles.terms}>DESATIVAR E APAGAR DADOS</Text>
-          </TouchableOpacity>
+          </RectButton>
         </>
       )}
     </View>

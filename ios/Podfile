@@ -52,6 +52,7 @@ target 'SomosCeara' do
 
 
 
+
   target 'SomosCearaTests' do
     inherit! :search_paths
     # Pods for testing

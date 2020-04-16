@@ -14,7 +14,7 @@ const Stack = createStackNavigator();
 
 const Soon = () => {
   return (
-    <View>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
       <Text>Em breve</Text>
     </View>
   );
