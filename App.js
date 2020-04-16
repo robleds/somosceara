@@ -5,6 +5,7 @@
  * @format
  * @flow
  */
+import 'react-native-get-random-values';
 
 import React, { useEffect } from 'react';
 import { MenuProvider } from 'react-native-popup-menu';
