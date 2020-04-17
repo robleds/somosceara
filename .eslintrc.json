@@ -1,10 +1,15 @@
 {
   "root": true,
-  "extends": ["eslint:recommended", "plugin:react/recommended"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended"
+  ],
   "parser": "babel-eslint",
   "plugins": [
     "react",
-    "react-native"
+    "react-native",
+    "react-hooks"
     // "json"
   ],
   "parserOptions": {
@@ -38,7 +43,7 @@
     "no-undef": 2, // Disallow Undeclared Variables
     "no-underscore-dangle": 2, // Disallow dangling underscores in identifiers
     "no-unreachable": 2, // Disallow unreachable code after return, throw, continue, and break statements
-    "no-unused-vars": 2, // Disallow Unused Variables
+    "no-unused-vars": 1, // Disallow Unused Variables
     "no-useless-escape": 2, // Disallow unnecessary escape usage
     "no-console": 0, // disallow the use of console
     "no-var": 2, // require let or const instead of var

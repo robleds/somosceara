@@ -1,38 +1,159 @@
-import AsyncStorage from '@react-native-community/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { RectButton } from 'react-native-gesture-handler';
+import {
+  PERMISSIONS,
+  RESULTS,
+  check,
+  request,
+  requestNotifications,
+} from 'react-native-permissions';
 
 import safePaths from '../assets/images/safePaths.png';
 import safePathsActivated from '../assets/images/safePathsActivated.png';
 import DeactivateModal from '../components/DeactivateModal';
 import Space from '../components/Space';
+import { PARTICIPATE } from '../constants/storage';
+import { GetStoreData, SetStoreData } from '../helpers/General';
+import BackgroundTaskServices from '../services/BackgroundTaskService';
+import LocationServices from '../services/LocationService';
+import { isPlatformiOS } from '../Util';
+
+const StateEnum = {
+  UNKNOWN: 0,
+  AT_RISK: 1,
+  NO_CONTACT: 2,
+};
+
+const PermissionStatusEnum = {
+  UNKNOWN: 0,
+  GRANTED: 1,
+  DENIED: 2,
+};
 
 const SafePaths = () => {
   const [isActivated, setIsActivated] = useState(false);
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [currentState, setCurrentState] = useState(StateEnum.UNKNOWN);
+  const [locationPermission, setLocationPermission] = useState(
+    PermissionStatusEnum.UNKNOWN,
+  );
+  const [notificationPermission, setNotificationPermission] = useState(
+    PermissionStatusEnum.UNKNOWN,
+  );
   const navigation = useNavigation();
+
+  const requestLocation = async () => {
+    let locationPermission;
+    if (isPlatformiOS()) {
+      locationPermission = PERMISSIONS.IOS.LOCATION_ALWAYS;
+    } else {
+      locationPermission = PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
+    }
+    const result = await request(locationPermission);
+
+    switch (result) {
+      case RESULTS.GRANTED:
+        setLocationPermission(PermissionStatusEnum.GRANTED);
+        return PermissionStatusEnum.GRANTED;
+      case RESULTS.UNAVAILABLE:
+      case RESULTS.BLOCKED:
+        setLocationPermission(PermissionStatusEnum.DENIED);
+        break;
+    }
+  };
+
+  const requestNotification = async () => {
+    const { status } = await requestNotifications(['alert', 'badge', 'sound']);
+
+    switch (status) {
+      case RESULTS.GRANTED:
+        setNotificationPermission(PermissionStatusEnum.GRANTED);
+        return PermissionStatusEnum.GRANTED;
+      case RESULTS.UNAVAILABLE:
+      case RESULTS.BLOCKED:
+        setNotificationPermission(PermissionStatusEnum.DENIED);
+        break;
+    }
+  };
 
   const handleActivateLocation = useCallback(async () => {
     if (isActivated) return;
 
-    await AsyncStorage.setItem('activated', 'activated');
+    if (!(locationPermission !== PermissionStatusEnum.UNKNOWN)) {
+      const granted = await requestLocation();
+
+      if (!granted) return;
+    }
+
+    if (!(notificationPermission !== PermissionStatusEnum.UNKNOWN)) {
+      const granted = await requestNotification();
+      if (!granted) return;
+    }
+
+    await SetStoreData(PARTICIPATE, 'true');
+    LocationServices.start();
     setIsActivated(true);
-  }, [isActivated]);
+  }, [isActivated, locationPermission, notificationPermission]);
 
   const handleDeactivateLocation = useCallback(async () => {
-    await AsyncStorage.removeItem('activated');
+    LocationServices.stop();
+    BackgroundTaskServices.stop();
     setIsActivated(false);
     setModalIsOpen(false);
   }, []);
 
+  /*  const checkIfUserAtRisk = () => {
+    BackgroundTaskServices.start();
+    // already set on 12h timer, but run when this screen opens too
+    checkIntersect();
+
+    GetStoreData('CROSSED_PATHS').then(dayBin => {
+      dayBin = JSON.parse(dayBin);
+      if (dayBin !== null && dayBin.reduce((a, b) => a + b, 0) > 0) {
+        console.log('Found crossed paths');
+        setCurrentState(StateEnum.AT_RISK);
+      } else {
+        console.log("Can't find crossed paths");
+        setCurrentState(StateEnum.NO_CONTACT);
+      }
+    });
+  }; */
+
   useEffect(() => {
-    const loadIsActiveFromStorage = async () => {
-      const isActivateFromStorage = await AsyncStorage.getItem('activated');
-      setIsActivated(!!isActivateFromStorage);
+    const loadIsActivated = async () => {
+      const isActivatedFromStorage = await GetStoreData(PARTICIPATE);
+
+      setIsActivated(isActivatedFromStorage === 'true');
     };
-    loadIsActiveFromStorage();
+    loadIsActivated();
+  }, []);
+
+  useEffect(() => {
+    const loadPermisson = async () => {
+      let locationPermission;
+      if (isPlatformiOS()) {
+        locationPermission = PERMISSIONS.IOS.LOCATION_ALWAYS;
+      } else {
+        locationPermission = PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
+      }
+      const result = await check(locationPermission);
+
+      switch (result) {
+        case RESULTS.GRANTED:
+          LocationServices.start();
+          //checkIfUserAtRisk();
+          return;
+        case RESULTS.UNAVAILABLE:
+        case RESULTS.BLOCKED:
+          console.log('NO LOCATION');
+          LocationServices.stop();
+          setCurrentState(StateEnum.UNKNOWN);
+      }
+    };
+
+    loadPermisson();
   }, []);
 
   return (
