@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text } from 'react-native';
 import { RectButton } from 'react-native-gesture-handler';
 import {
   PERMISSIONS,
@@ -157,7 +157,7 @@ const SafePaths = () => {
   }, []);
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       {modalIsOpen && (
         <DeactivateModal
           handleDeactivateLocation={handleDeactivateLocation}
@@ -177,7 +177,11 @@ const SafePaths = () => {
           : 'Seja notificado se vocẽ cruzar o caminho de alguém diagnosticado positivo para COVID-19 e contribua com um projeto que salva vidas'}
       </Text>
       <Space height={40} />
-      <RectButton onPress={() => navigation.navigate('Terms')}>
+      <RectButton
+        onPress={
+          () =>
+            console.log('navigate to Terms') /* navigation.navigate('Terms')*/
+        }>
         <Text style={styles.terms}>TERMOS DE USO</Text>
       </RectButton>
       <Space height={40} />
@@ -199,16 +203,14 @@ const SafePaths = () => {
           </RectButton>
         </>
       )}
-    </View>
+      <Space height={50} />
+    </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     padding: 40,
-    flex: 1,
-    flexDirection: 'column',
-    alignItems: 'center',
     backgroundColor: '#4274d7',
   },
   title: {
