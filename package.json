@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
+    "android:apk": "yarn android:clean && yarn android:build",
+    "android:build": "cd android && ./gradlew assembleRelease && cd ..",
+    "android:clean": "cd android && ./gradlew clean && cd ..",
     "ios": "react-native run-ios",
     "shake": "./scripts/shake.sh",
     "start": "react-native start",
