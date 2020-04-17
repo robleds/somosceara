@@ -161,8 +161,8 @@ export default class LocationServices {
       desiredAccuracy: BackgroundGeolocation.HIGH_ACCURACY,
       stationaryRadius: 5,
       distanceFilter: 5,
-      notificationTitle: languages.t('label.location_enabled_title'),
-      notificationText: languages.t('label.location_enabled_message'),
+      notificationTitle: 'Ceará Caminhos Seguros habilitado',
+      notificationText: 'Você está contribuindo com um projeto que salva vidas',
       debug: false, // when true, it beeps every time a loc is read
       startOnBoot: true,
       stopOnTerminate: false,
@@ -249,11 +249,12 @@ export default class LocationServices {
 
         BackgroundGeolocation.checkStatus(({ locationServicesEnabled }) => {
           if (!locationServicesEnabled) {
-            PushNotification.localNotification({
+            /*  PushNotification.localNotification({
               id: LOCATION_DISABLED_NOTIFICATION,
-              title: languages.t('label.location_disabled_title'),
-              message: languages.t('label.location_disabled_message'),
-            });
+              title: 'Localização foi desabilitada',
+              message: 'Ceará Caminhos Seguros requer serviços de localização.',
+            }); */
+            SetStoreData(PARTICIPATE, 'false');
           } else {
             PushNotification.cancelLocalNotifications({
               id: LOCATION_DISABLED_NOTIFICATION,
@@ -285,8 +286,8 @@ export default class LocationServices {
 
     BackgroundGeolocation.on('stop', () => {
       PushNotification.localNotification({
-        title: languages.t('label.location_disabled_title'),
-        message: languages.t('label.location_disabled_message'),
+        title: 'Localização foi desabilitada',
+        message: 'Ceará Caminhos Seguros requer serviços de localização.',
       });
       console.log('[INFO] stop');
     });
@@ -367,15 +368,12 @@ export default class LocationServices {
   static stop() {
     // unregister all event listeners
     PushNotification.localNotification({
-      title: languages.t('label.location_disabled_title'),
-      message: languages.t('label.location_disabled_message'),
+      title: 'Localização foi desabilitada',
+      message: 'Ceará Caminhos Seguros requer serviços de localização.',
     });
     BackgroundGeolocation.removeAllListeners();
     BackgroundGeolocation.stop();
-
     isBackgroundGeolocationConfigured = false;
-    SetStoreData(PARTICIPATE, 'false').then(() => {
-      // nav.navigate('LocationTrackingScreen', {});
-    });
+    SetStoreData(PARTICIPATE, 'false');
   }
 }
