@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "SomosCearaLogo.png",
+      "filename" : "CearaAppLogo.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "SomosCearaLogo@2x.png",
+      "filename" : "CearaAppLogo@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "SomosCearaLogo@3x.png",
+      "filename" : "CearaAppLogo@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
