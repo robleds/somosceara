@@ -1,4 +1,4 @@
-package org.pathcheck.somosceara;
+package org.pathcheck.cearaapp;
 
 import android.content.Intent;
 import android.os.Bundle;

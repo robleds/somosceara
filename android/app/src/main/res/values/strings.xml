@@ -1,7 +1,7 @@
 <resources>
     <!-- Shown on app info, app switcher, etc -->
-    <string name="app_name">Somos Ceará</string>
+    <string name="app_name">Ceará App</string>
 
     <!-- Shown below icon on launcher only -->
-    <string name="app_name_short">Somos Ceará</string>
+    <string name="app_name_short">Ceará App</string>
 </resources>
