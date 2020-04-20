@@ -35,12 +35,12 @@ android_library(
 
 android_build_config(
     name = "build_config",
-    package = "org.pathcheck.somosceara",
+    package = "org.pathcheck.cearaapp",
 )
 
 android_resource(
     name = "res",
-    package = "org.pathcheck.somosceara",
+    package = "org.pathcheck.cearaapp",
     res = "src/main/res",
 )
 
