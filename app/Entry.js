@@ -1,9 +1,8 @@
 import BackgroundGeolocation from '@mauron85/react-native-background-geolocation';
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import React, { useEffect } from 'react';
-import { StatusBar, Text, TouchableOpacity, View } from 'react-native';
+import { StatusBar, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import { PARTICIPATE } from './constants/storage';
@@ -14,38 +13,14 @@ import Chat from './views/Chat';
 import Home from './views/Home';
 import SafePaths from './views/SafePaths';
 
-const Tab = createMaterialTopTabNavigator();
 const Stack = createStackNavigator();
-
-const Soon = () => {
-  return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>Em breve</Text>
-    </View>
-  );
-};
 
 const HeaderLeft = () => {
   const navigation = useNavigation();
   return (
     <TouchableOpacity onPress={() => navigation.goBack()}>
-      <Icon name='chevron-left' size={30} color='#fff' />
+      <Icon name='chevron-left' size={30} color='#313131' />
     </TouchableOpacity>
-  );
-};
-
-const App = () => {
-  return (
-    <Tab.Navigator
-      tabBarOptions={{
-        activeTintColor: '#fff',
-        labelStyle: { fontSize: 12 },
-        style: { backgroundColor: '#1a73e8' },
-      }}>
-      <Tab.Screen name='Serviços' component={Home} />
-      <Tab.Screen name='Em atendimento' component={Soon} />
-      <Tab.Screen name='Favoritos' component={Soon} />
-    </Tab.Navigator>
   );
 };
 
@@ -87,29 +62,32 @@ const Entry = () => {
 
   return (
     <NavigationContainer>
-      <StatusBar barStyle='light-content' backgroundColor='#1a73e8' />
+      <StatusBar barStyle='dark-content' backgroundColor='#fff' />
       <Stack.Navigator
         screenOptions={{
           headerStyle: {
-            backgroundColor: '#1a73e8',
+            backgroundColor: '#fff',
           },
           headerTitleStyle: {
-            color: '#fff',
+            color: '#313131',
+            fontWeight: 'bold',
+            fontSize: 25,
+            fontFamily: 'Nunito',
           },
           headerLeftContainerStyle: {
             marginLeft: 10,
           },
         }}>
         <Stack.Screen
-          name='App'
-          component={App}
+          name='Home'
+          component={Home}
           options={{ headerShown: false, animationEnabled: false }}
         />
         <Stack.Screen
           name='Chat'
           component={Chat}
           options={{
-            headerTitle: 'Plantão Corona Vírus - Chat',
+            headerTitle: 'Atendimento de Saúde',
             headerLeft: () => <HeaderLeft />, //eslint-disable-line react/display-name
           }}
         />
@@ -117,7 +95,7 @@ const Entry = () => {
           name='SafePaths'
           component={SafePaths}
           options={{
-            headerTitle: 'Ceará Caminhos Seguros',
+            headerTitle: 'Caminho saudável',
             headerLeft: () => <HeaderLeft />, //eslint-disable-line react/display-name
           }}
         />

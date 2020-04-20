@@ -157,7 +157,10 @@ const SafePaths = () => {
   }, []);
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      style={styles.container}
+      contentContainerStyle={{ alignItems: 'center' }}>
       {modalIsOpen && (
         <DeactivateModal
           handleDeactivateLocation={handleDeactivateLocation}
@@ -203,7 +206,7 @@ const SafePaths = () => {
           </RectButton>
         </>
       )}
-      <Space height={50} />
+      <Space height={80} />
     </ScrollView>
   );
 };
@@ -211,6 +214,8 @@ const SafePaths = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 40,
+    flex: 1,
+    flexDirection: 'column',
     backgroundColor: '#4274d7',
   },
   title: {
