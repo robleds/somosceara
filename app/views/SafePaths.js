@@ -1,6 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text } from 'react-native';
 import { RectButton } from 'react-native-gesture-handler';
 import {
   PERMISSIONS,
@@ -9,9 +8,13 @@ import {
   request,
   requestNotifications,
 } from 'react-native-permissions';
+import { SvgXml } from 'react-native-svg';
+import styled from 'styled-components';
 
-import safePaths from '../assets/images/safePaths.png';
-import safePathsActivated from '../assets/images/safePathsActivated.png';
+import activatedSafePaths from '../assets/svgs/activatedSafePaths';
+import blueCircle from '../assets/svgs/blueCircle';
+import orangeCircle from '../assets/svgs/orangeCircle';
+import safePaths from '../assets/svgs/safePaths';
 import DeactivateModal from '../components/DeactivateModal';
 import Space from '../components/Space';
 import { PARTICIPATE } from '../constants/storage';
@@ -19,6 +22,57 @@ import { GetStoreData, SetStoreData } from '../helpers/General';
 import BackgroundTaskServices from '../services/BackgroundTaskService';
 import LocationServices from '../services/LocationService';
 import { isPlatformiOS } from '../Util';
+
+const Container = styled.View`
+  background: #52df9a;
+  display: flex;
+  flex-direction: column;
+`;
+
+const Wrapper = styled.View`
+  margin-top: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
+
+const CustomSvg = styled(SvgXml)`
+  max-height: 30%;
+`;
+
+const ProtectButton = styled(RectButton)`
+  background: ${props => (props.isActivated ? '#2F4AA7' : '#F1F3F3')};
+  padding: 5% 18%;
+  border-radius: 40px;
+`;
+
+const ProtectButtonText = styled.Text`
+  font-weight: bold;
+  color: ${props => (props.isActivated ? '#F1F3F3' : '#2F4AA7')};
+`;
+
+const CustomText = styled.Text`
+  margin-top: 5%;
+  text-align: center;
+  padding: ${props => (props.isMain ? '0 10%' : '0 20%')};
+  font-size: 18px;
+`;
+
+const TermsText = styled.Text`
+  text-align: center;
+  padding: 0 10%;
+  font-size: 12px;
+`;
+
+const BackgroundSvg = styled(SvgXml)`
+  position: absolute;
+  left: ${props => (props.isTop ? '-30%' : '60%')};
+  top: ${props => (props.isTop ? '-63%' : '20%')};
+  max-width: 50%;
+  transform: ${props => (props.isTop ? 'rotate(-30deg)' : 'rotate(60deg)')};
+`;
+
+const DeactivateButton = styled.TouchableOpacity``;
 
 const StateEnum = {
   UNKNOWN: 0,
@@ -157,111 +211,51 @@ const SafePaths = () => {
   }, []);
 
   return (
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      style={styles.container}
-      contentContainerStyle={{ alignItems: 'center' }}>
-      {modalIsOpen && (
-        <DeactivateModal
-          handleDeactivateLocation={handleDeactivateLocation}
-          close={() => setModalIsOpen(false)}
-        />
-      )}
-      <Image
-        source={isActivated ? safePathsActivated : safePaths}
-        style={styles.image}
-      />
-      <Space height={20} />
-      <Text style={styles.title}>Ceará Caminho Seguros</Text>
-      <Space height={10} />
-      <Text style={styles.description}>
-        {isActivated
-          ? 'Você está contribuindo com um projeto que salva vidas'
-          : 'Seja notificado se vocẽ cruzar o caminho de alguém diagnosticado positivo para COVID-19 e contribua com um projeto que salva vidas'}
-      </Text>
-      <Space height={40} />
-      <RectButton
-        onPress={
-          () =>
-            console.log('navigate to Terms') /* navigation.navigate('Terms')*/
-        }>
-        <Text style={styles.terms}>TERMOS DE USO</Text>
-      </RectButton>
-      <Space height={40} />
-      <RectButton
-        style={isActivated ? styles.activatedButton : styles.activateButton}
-        onPress={handleActivateLocation}>
-        <Text
-          style={
-            isActivated ? styles.activatedButtonText : styles.activateButtonText
+    <Container>
+      <BackgroundSvg isTop xml={isActivated ? blueCircle : orangeCircle} />
+      <BackgroundSvg xml={isActivated ? blueCircle : orangeCircle} />
+      <Wrapper>
+        {modalIsOpen && (
+          <DeactivateModal
+            handleDeactivateLocation={handleDeactivateLocation}
+            close={() => setModalIsOpen(false)}
+          />
+        )}
+        <CustomSvg xml={isActivated ? activatedSafePaths : safePaths} />
+        <CustomText isMain>
+          Você será avisado(a) ao cruzar com alguém com sintomas de COVID-19.
+        </CustomText>
+        <CustomText>Fique protegido(a) e ajude a proteger os outros</CustomText>
+        <Space height={10} />
+        <RectButton
+          onPress={
+            () =>
+              console.log('navigate to Terms') /* navigation.navigate('Terms')*/
           }>
-          {isActivated ? 'ATIVADO' : 'ATIVAR LOCALIZAÇÃO'}
-        </Text>
-      </RectButton>
-      {isActivated && (
-        <>
-          <Space height={30} />
-          <RectButton onPress={() => setModalIsOpen(true)}>
-            <Text style={styles.terms}>DESATIVAR E APAGAR DADOS</Text>
-          </RectButton>
-        </>
-      )}
-      <Space height={80} />
-    </ScrollView>
+          <TermsText>TERMOS DE USO</TermsText>
+        </RectButton>
+        <Space height={40} />
+        <ProtectButton
+          isActivated={isActivated}
+          onPress={handleActivateLocation}>
+          <ProtectButtonText isActivated={isActivated}>
+            {isActivated ? 'Protegido!' : 'Proteger'}
+          </ProtectButtonText>
+        </ProtectButton>
+        {isActivated && (
+          <>
+            <Space height={30} />
+            <DeactivateButton onPress={() => setModalIsOpen(true)}>
+              <TermsText>DESATIVAR E APAGAR DADOS</TermsText>
+            </DeactivateButton>
+          </>
+        )}
+        <Space height={50} />
+      </Wrapper>
+    </Container>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    padding: 40,
-    flex: 1,
-    flexDirection: 'column',
-    backgroundColor: '#4274d7',
-  },
-  title: {
-    color: '#fff',
-    fontSize: 40,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  description: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  terms: {
-    color: '#fff',
-    fontSize: 18,
-    borderBottomColor: '#fff',
-    borderBottomWidth: 1,
-  },
-  activatedButton: {
-    width: '100%',
-    padding: 15,
-    borderRadius: 12,
-    backgroundColor: '#00b25c',
-  },
-  activateButton: {
-    width: '100%',
-    padding: 15,
-    borderRadius: 12,
-    backgroundColor: '#fff',
-  },
-  activatedButtonText: {
-    color: '#fff',
-    fontSize: 18,
-    textAlign: 'center',
-  },
-  activateButtonText: {
-    color: '#4274d7',
-    fontSize: 18,
-    textAlign: 'center',
-  },
-  image: {
-    width: 250,
-    height: 250,
-  },
-});
+SafePaths.navigationOptions = {};
 
 export default SafePaths;

@@ -7,37 +7,45 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SvgXml } from 'react-native-svg';
+import styled from 'styled-components';
 
-import shield from '../assets/images/shield.png';
+import covid from '../assets/svgs/covid';
+//import covid from '../assets/images/covid.png';
 import Space from './Space';
+
+const SvgContainer = styled(SvgXml)`
+  max-width: 80%;
+`;
 
 const DeactivateModal = ({ handleDeactivateLocation, close }) => {
   return (
     <Modal animationType='slide' transparent visible>
       <View style={styles.container}>
         <View style={styles.wrapper}>
-          <Image style={styles.image} source={shield} />
-          <Space height={20} />
+          <SvgContainer xml={covid} />
           <Text style={styles.description}>
-            Ao Clicar em desativar você deixará de contribuir com o projeto.
-            Você tem certeza
+            Você poderá ficar desprotegido(a) contra o coronavírus.
           </Text>
-          <Space height={40} />
+          <Text style={styles.description}>
+            Tem certeza que deseja desativar?
+          </Text>
+          <Space height={10} />
           <View style={styles.buttonWrapper}>
-            <TouchableOpacity
-              style={styles.button}
-              onPress={handleDeactivateLocation}
-              activeOpacity={0.9}>
-              <Text style={styles.deactivateText}>DESATIVAR</Text>
-            </TouchableOpacity>
-
-            <Space width={20} />
-
             <TouchableOpacity
               style={styles.button}
               onPress={close}
               activeOpacity={0.9}>
               <Text style={styles.closeText}>VOLTAR</Text>
+            </TouchableOpacity>
+
+            <Space width={10} />
+
+            <TouchableOpacity
+              style={styles.deactivateButton}
+              onPress={handleDeactivateLocation}
+              activeOpacity={0.9}>
+              <Text style={styles.deactivateText}>DESATIVAR</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -59,17 +67,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 30,
   },
   wrapper: {
-    padding: 40,
+    padding: 15,
     borderRadius: 20,
-    backgroundColor: 'red',
+    backgroundColor: '#FF7311',
     flexDirection: 'column',
     alignItems: 'center',
   },
   description: {
-    color: '#fff',
+    color: '#313131',
     fontSize: 20,
-    fontWeight: 'bold',
     textAlign: 'center',
+    marginTop: '3%',
+    paddingLeft: '3%',
+    paddingRight: '3%',
   },
   buttonWrapper: {
     flexDirection: 'row',
@@ -82,13 +92,19 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#fff',
   },
+  deactivateButton: {
+    flex: 1,
+    padding: 15,
+    borderRadius: 12,
+    backgroundColor: '#f2362e',
+  },
   deactivateText: {
-    color: '#f2362e',
+    color: '#fff',
     fontSize: 18,
     textAlign: 'center',
   },
   closeText: {
-    color: '#00b25c',
+    color: '#313131',
     fontSize: 18,
     textAlign: 'center',
   },
