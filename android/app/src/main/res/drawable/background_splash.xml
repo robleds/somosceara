@@ -12,7 +12,7 @@
     <!-- Logo -->
     <item
         android:drawable="@mipmap/splash_icon"
-        android:gravity="center" />
+        android:gravity="fill" />
 
     <!-- Text -->
 <!--    <item-->

@@ -35,7 +35,6 @@ const options = [
   },
 ];
 
-
 const TweetView = styled.View`
   display: flex;
   border: 1px solid #5260dd;
@@ -43,7 +42,7 @@ const TweetView = styled.View`
   border-radius: 12px;
   padding: 6% 4%;
   position: relative;
-  width: 90%;
+  width: 100%;
 `;
 
 const TwitterPicture = styled.Image`
@@ -52,8 +51,8 @@ const TwitterPicture = styled.Image`
   width: 64px;
   height: 64px;
   border-radius: 32px;
-  top: -30px;
-  left: +285px;
+  top: -40px;
+  right: +5px;
 `;
 
 const TweetText = styled.Text`
@@ -105,7 +104,7 @@ const Home = () => {
   );
 
   const TWITTER_OAUTH2_BEARER =
-  'AAAAAAAAAAAAAAAAAAAAAB8jDwEAAAAAEzMD4qcw6w7JwMlAKBCv8BEZ6Dk%3DYglIFTq2MtesVW38aDBrqp67h4ycLbCPTsWAjfG7N61l4y4nRK';
+    'AAAAAAAAAAAAAAAAAAAAAB8jDwEAAAAAEzMD4qcw6w7JwMlAKBCv8BEZ6Dk%3DYglIFTq2MtesVW38aDBrqp67h4ycLbCPTsWAjfG7N61l4y4nRK';
 
   React.useEffect(() => {
     fetch(
@@ -169,7 +168,7 @@ const Home = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 30,
+    padding: 10,
     backgroundColor: '#fff',
   },
   logo: {
