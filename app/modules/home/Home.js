@@ -93,6 +93,7 @@ const Tweet = ({ tweet }) => {
 
 const Home = () => {
   const navigation = useNavigation();
+  const [tweet, setTweet] = React.useState(null);
 
   const handleClick = useCallback(
     route => {
