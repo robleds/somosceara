@@ -7,11 +7,12 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import { PARTICIPATE } from './constants/storage';
 import { GetStoreData } from './helpers/General';
+import Chat from './modules/chat/Chat';
+import HealthyPath from './modules/healthyPath/HealthyPath';
+import Home from './modules/home/Home';
+import UPAs from './modules/UPAs/UPAs';
 import BackgroundTaskServices from './services/BackgroundTaskService';
 import LocationServices from './services/LocationService';
-import Chat from './views/Chat';
-import Home from './views/Home';
-import SafePaths from './views/SafePaths';
 
 const Stack = createStackNavigator();
 
@@ -53,7 +54,8 @@ const Entry = () => {
   useEffect(() => {
     const loadIsActiveFromStorage = async () => {
       const isActivateFromStorage = await GetStoreData(PARTICIPATE);
-      if (isActivateFromStorage) {
+
+      if (isActivateFromStorage === 'true') {
         await runServices();
       }
     };
@@ -92,8 +94,16 @@ const Entry = () => {
           }}
         />
         <Stack.Screen
-          name='SafePaths'
-          component={SafePaths}
+          name='UPAs'
+          component={UPAs}
+          options={{
+            headerTitle: 'Unidades de Saúde',
+            headerLeft: () => <HeaderLeft />, //eslint-disable-line react/display-name
+          }}
+        />
+        <Stack.Screen
+          name='HealthyPath'
+          component={HealthyPath}
           options={{
             headerTitle: 'Caminho saudável',
             headerLeft: () => <HeaderLeft />, //eslint-disable-line react/display-name
