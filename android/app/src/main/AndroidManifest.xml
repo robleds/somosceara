@@ -51,7 +51,7 @@
             android:resource="@android:color/white"/>
         <meta-data
            android:name="com.google.android.geo.API_KEY"
-           android:value="AIzaSyDNplqevzMxOGNuTr_lv6NXsjzIa1PboVc"/>
+           android:value="AIzaSyDQbfmGBU0EJTgcF2Ka1bcNqEchNDvrGro"/>
 
         <service
             android:name="com.dieam.reactnativepushnotification.modules.RNPushNotificationListenerService"
