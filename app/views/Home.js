@@ -1,4 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
+import { format, parseISO } from 'date-fns';
+import { pt } from 'date-fns/locale';
 import React, { useCallback } from 'react';
 import {
   Image,
@@ -8,6 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import styled from 'styled-components';
 
 import chat from '../assets/images/chat.png';
 import health from '../assets/images/health.png';
@@ -34,8 +37,65 @@ const options = [
   },
 ];
 
+const TweetView = styled.View`
+  display: flex;
+  border: 1px solid #5260dd;
+  background: #eaeeed;
+  border-radius: 12px;
+  padding: 6% 4%;
+  position: relative;
+  width: 90%;
+`;
+
+const TwitterPicture = styled.Image`
+  background: #333;
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  top: -30px;
+  left: +285px;
+`;
+
+const TweetText = styled.Text`
+  color: #313131;
+  font-size: 16px;
+  font-family: 'Nunito';
+`;
+
+const Date = styled.Text`
+  margin-top: 1%;
+  color: #606060;
+`;
+
+const Tweet = ({ tweet }) => {
+  console.log('tweet', tweet[0].created_at);
+  const date = tweet[0].created_at.substring(4, 7).replace('Apr', 'Abr');
+  const day = tweet[0].created_at.substring(7, 10);
+  const hour = tweet[0].created_at.substring(11, 16);
+  return (
+    <React.Fragment>
+      <TweetView>
+        <TwitterPicture
+          source={{
+            uri:
+              'https://pbs.twimg.com/profile_images/1242847625365393411/PSBtrs3V_400x400.jpg',
+          }}
+        />
+        {tweet ? (
+          <View>
+            <TweetText>{tweet[0].text}</TweetText>
+            <Date>{`${day} de ${date} às ${hour}`}</Date>
+          </View>
+        ) : null}
+      </TweetView>
+    </React.Fragment>
+  );
+};
+
 const Home = () => {
   const navigation = useNavigation();
+  const [tweet, setTweet] = React.useState(null);
 
   const handleClick = useCallback(
     route => {
@@ -45,6 +105,28 @@ const Home = () => {
     },
     [navigation],
   );
+
+  const TWITTER_OAUTH2_BEARER =
+    'AAAAAAAAAAAAAAAAAAAAAB8jDwEAAAAAEzMD4qcw6w7JwMlAKBCv8BEZ6Dk%3DYglIFTq2MtesVW38aDBrqp67h4ycLbCPTsWAjfG7N61l4y4nRK';
+
+  React.useEffect(() => {
+    fetch(
+      'https://api.twitter.com/1.1/statuses/user_timeline.json?screen_name=camilosantanace&count=1',
+      {
+        headers: {
+          Authorization: `Bearer ${TWITTER_OAUTH2_BEARER}`,
+        },
+      },
+    )
+      .then(function(response) {
+        response.json().then(function(data) {
+          setTweet(data);
+        });
+      })
+      .catch(function(err) {
+        console.log(err);
+      });
+  }, []);
 
   return (
     <ScrollView style={styles.container}>
@@ -79,9 +161,7 @@ const Home = () => {
       <Space height={50} />
       <Text style={styles.governator}>Mensagem do governador</Text>
       <Space height={10} />
-      <View>
-        <Text>Em progresso...</Text>
-      </View>
+      <View>{tweet ? <Tweet tweet={tweet} /> : null}</View>
 
       <Space height={80} />
     </ScrollView>
