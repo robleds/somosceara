@@ -3,9 +3,9 @@
     android:height="237dp"
     android:viewportWidth="237"
     android:viewportHeight="237">
-  <path
-      android:pathData="M118.5,118.5m-118.5,0a118.5,118.5 0,1 1,237 0a118.5,118.5 0,1 1,-237 0"
-      android:fillColor="#ffffff"/>
+<!--  <path-->
+<!--      android:pathData="M118.5,118.5m-118.5,0a118.5,118.5 0,1 1,237 0a118.5,118.5 0,1 1,-237 0"-->
+<!--      android:fillColor="#ffffff"/>-->
   <path
       android:strokeWidth="1"
       android:pathData="M118.5,118.5m-118,0a118,118 0,1 1,236 0a118,118 0,1 1,-236 0"
