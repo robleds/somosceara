@@ -1,15 +1,14 @@
-import { useNavigation } from '@react-navigation/native';
 import React, { useCallback, useEffect, useState } from 'react';
+import { TouchableOpacity } from 'react-native';
 import { RectButton } from 'react-native-gesture-handler';
 import {
   PERMISSIONS,
   RESULTS,
-  check,
   request,
   requestNotifications,
 } from 'react-native-permissions';
 import { SvgXml } from 'react-native-svg';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components/native';
 
 import activatedSafePaths from '../../assets/svgs/activatedSafePaths';
 import blueCircle from '../../assets/svgs/blueCircle';
@@ -20,20 +19,22 @@ import { GetStoreData, SetStoreData } from '../../helpers/General';
 import BackgroundTaskServices from '../../services/BackgroundTaskService';
 import LocationServices from '../../services/LocationService';
 import { isPlatformiOS } from '../../Util';
+import Col from '../common/Col';
 import Space from '../common/Space';
+import Text from '../common/Text';
 import DeactivateModal from './DeactivateModal';
 
-const Container = styled.View`
+const containerCss = css`
   background: #52df9a;
-  display: flex;
-  flex-direction: column;
 `;
 
-const Wrapper = styled.View`
-  margin-top: 25%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+const paddingCss = css`
+  padding: 0 40px;
+`;
+
+const termsCss = css`
+  border-bottom-width: 1px;
+  border-bottom-color: #313131;
 `;
 
 const CustomSvg = styled(SvgXml)`
@@ -42,26 +43,8 @@ const CustomSvg = styled(SvgXml)`
 
 const ProtectButton = styled(RectButton)`
   background: ${props => (props.isActivated ? '#2F4AA7' : '#F1F3F3')};
-  padding: 5% 18%;
-  border-radius: 40px;
-`;
-
-const ProtectButtonText = styled.Text`
-  font-weight: bold;
-  color: ${props => (props.isActivated ? '#F1F3F3' : '#2F4AA7')};
-`;
-
-const CustomText = styled.Text`
-  margin-top: 5%;
-  text-align: center;
-  padding: ${props => (props.isMain ? '0 10%' : '0 20%')};
-  font-size: 18px;
-`;
-
-const TermsText = styled.Text`
-  text-align: center;
-  padding: 0 10%;
-  font-size: 12px;
+  padding: 15px 80px;
+  border-radius: 52px;
 `;
 
 const BackgroundSvg = styled(SvgXml)`
@@ -72,14 +55,6 @@ const BackgroundSvg = styled(SvgXml)`
   transform: ${props => (props.isTop ? 'rotate(-30deg)' : 'rotate(60deg)')};
 `;
 
-const DeactivateButton = styled.TouchableOpacity``;
-
-const StateEnum = {
-  UNKNOWN: 0,
-  AT_RISK: 1,
-  NO_CONTACT: 2,
-};
-
 const PermissionStatusEnum = {
   UNKNOWN: 0,
   GRANTED: 1,
@@ -89,14 +64,12 @@ const PermissionStatusEnum = {
 const HealthyPath = () => {
   const [isActivated, setIsActivated] = useState(false);
   const [modalIsOpen, setModalIsOpen] = useState(false);
-  const [currentState, setCurrentState] = useState(StateEnum.UNKNOWN);
   const [locationPermission, setLocationPermission] = useState(
     PermissionStatusEnum.UNKNOWN,
   );
   const [notificationPermission, setNotificationPermission] = useState(
     PermissionStatusEnum.UNKNOWN,
   );
-  const navigation = useNavigation();
 
   const requestLocation = async () => {
     let locationPermission;
@@ -137,7 +110,6 @@ const HealthyPath = () => {
 
     if (!(locationPermission !== PermissionStatusEnum.UNKNOWN)) {
       const granted = await requestLocation();
-
       if (!granted) return;
     }
 
@@ -158,101 +130,63 @@ const HealthyPath = () => {
     setModalIsOpen(false);
   }, []);
 
-  /*  const checkIfUserAtRisk = () => {
-    BackgroundTaskServices.start();
-    // already set on 12h timer, but run when this screen opens too
-    checkIntersect();
-
-    GetStoreData('CROSSED_PATHS').then(dayBin => {
-      dayBin = JSON.parse(dayBin);
-      if (dayBin !== null && dayBin.reduce((a, b) => a + b, 0) > 0) {
-        console.log('Found crossed paths');
-        setCurrentState(StateEnum.AT_RISK);
-      } else {
-        console.log("Can't find crossed paths");
-        setCurrentState(StateEnum.NO_CONTACT);
-      }
-    });
-  }; */
-
   useEffect(() => {
     const loadIsActivated = async () => {
       const isActivatedFromStorage = await GetStoreData(PARTICIPATE);
-
       setIsActivated(isActivatedFromStorage === 'true');
     };
     loadIsActivated();
   }, []);
 
-  useEffect(() => {
-    const loadPermisson = async () => {
-      let locationPermission;
-      if (isPlatformiOS()) {
-        locationPermission = PERMISSIONS.IOS.LOCATION_ALWAYS;
-      } else {
-        locationPermission = PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
-      }
-      const result = await check(locationPermission);
-
-      switch (result) {
-        case RESULTS.GRANTED:
-          LocationServices.start();
-          //checkIfUserAtRisk();
-          return;
-        case RESULTS.UNAVAILABLE:
-        case RESULTS.BLOCKED:
-          console.log('NO LOCATION');
-          LocationServices.stop();
-          setCurrentState(StateEnum.UNKNOWN);
-      }
-    };
-
-    loadPermisson();
-  }, []);
-
   return (
-    <Container>
+    <Col flex={1} css={containerCss}>
       <BackgroundSvg isTop xml={isActivated ? blueCircle : orangeCircle} />
       <BackgroundSvg xml={isActivated ? blueCircle : orangeCircle} />
-      <Wrapper>
-        {modalIsOpen && (
-          <DeactivateModal
-            handleDeactivateLocation={handleDeactivateLocation}
-            close={() => setModalIsOpen(false)}
-          />
-        )}
+      {modalIsOpen && (
+        <DeactivateModal
+          handleDeactivateLocation={handleDeactivateLocation}
+          close={() => setModalIsOpen(false)}
+        />
+      )}
+      <Col align='center' css={paddingCss}>
+        <Space height={50} />
         <CustomSvg xml={isActivated ? activatedSafePaths : safePaths} />
-        <CustomText isMain>
+        <Space height={40} />
+        <Text align='center' size={18}>
           Você será avisado(a) ao cruzar com alguém com sintomas de COVID-19.
-        </CustomText>
-        <CustomText>Fique protegido(a) e ajude a proteger os outros</CustomText>
-        <Space height={10} />
-        <RectButton
-          onPress={
-            () =>
-              console.log('navigate to Terms') /* navigation.navigate('Terms')*/
-          }>
-          <TermsText>TERMOS DE USO</TermsText>
+        </Text>
+        <Space height={20} />
+        <Text align='center' size={18} css={paddingCss}>
+          Fique protegido(a) e ajude a proteger os outros!
+        </Text>
+        <Space height={20} />
+        <RectButton onPress={() => {}}>
+          <Text size={12} css={termsCss}>
+            TERMOS DE USO
+          </Text>
         </RectButton>
         <Space height={40} />
         <ProtectButton
           isActivated={isActivated}
           onPress={handleActivateLocation}>
-          <ProtectButtonText isActivated={isActivated}>
+          <Text
+            weight='bold'
+            size={18}
+            color={isActivated ? '#F1F3F3' : '#2F4AA7'}>
             {isActivated ? 'Protegido!' : 'Proteger'}
-          </ProtectButtonText>
+          </Text>
         </ProtectButton>
         {isActivated && (
           <>
             <Space height={30} />
-            <DeactivateButton onPress={() => setModalIsOpen(true)}>
-              <TermsText>DESATIVAR E APAGAR DADOS</TermsText>
-            </DeactivateButton>
+            <TouchableOpacity onPress={() => setModalIsOpen(true)}>
+              <Text size={12}>DESATIVAR E APAGAR DADOS</Text>
+            </TouchableOpacity>
           </>
         )}
         <Space height={50} />
-      </Wrapper>
-    </Container>
+      </Col>
+    </Col>
   );
 };
 

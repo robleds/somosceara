@@ -3,9 +3,10 @@ import styled from 'styled-components/native';
 
 const Container = styled.View`
   flex-direction: column;
-  align-items: ${props => props.justify || 'center'};
-  justify-content: ${props => props.align || 'center'};
-  flex: ${props => props.flex || '0 1 auto'};
+  align-items: ${p => p.justify || 'center'};
+  justify-content: ${p => p.align || 'center'};
+  flex: ${p => p.flex || '0 1 auto'};
+  ${p => p.css}
 `;
 
 const Col = ({ children, ...props }) => {

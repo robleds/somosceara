@@ -2,10 +2,12 @@ import React from 'react';
 import styled from 'styled-components/native';
 
 const Container = styled.Text`
-  color: ${props => props.color || '#333'};
-  font-size: ${props => (props.size ? `${props.size}px` : '14px')};
-  font-weight: ${props => props.weight || '500'};
+  color: ${p => p.color || '#333'};
+  font-size: ${p => (p.size ? `${p.size}px` : '14px')};
+  font-weight: ${p => p.weight || '500'};
+  text-align: ${p => p.align || 'left'};
   font-family: 'Nunito';
+  ${p => p.css};
 `;
 
 const Text = ({ children, ...props }) => {
