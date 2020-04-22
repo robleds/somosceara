@@ -1,103 +1,66 @@
 import React from 'react';
-import {
-  Image,
-  Modal,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Image, Modal } from 'react-native';
+import styled, { css } from 'styled-components/native';
 
 import covid from '../../assets/images/covid.png';
+import Col from '../common/Col';
+import Row from '../common/Row';
 import Space from '../common/Space';
+import Text from '../common/Text';
+
+const containerCss = css`
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0 30px;
+`;
+
+const wrapperCss = css`
+  padding: 30px;
+  border-radius: 20px;
+  background: #ff7311;
+`;
+
+const Button = styled.TouchableOpacity.attrs({
+  activeOpacity: 0.9,
+})`
+  flex: 1;
+  padding: 15px;
+  border-radius: 52px;
+  background: ${p => (p.confirmButton ? '#f2362e' : '#fff')};
+`;
 
 const DeactivateModal = ({ handleDeactivateLocation, close }) => {
   return (
     <Modal animationType='slide' transparent visible>
-      <View style={styles.container}>
-        <View style={styles.wrapper}>
+      <Col flex={1} align='center' justify='center' css={containerCss}>
+        <Col align='center' css={wrapperCss}>
           <Space height={30} />
           <Image source={covid} />
           <Space height={30} />
-          <Text style={styles.description}>
+          <Text color='#313131' size={18} align='center'>
             Você poderá ficar desprotegido(a) contra o coronavírus.
           </Text>
           <Space height={20} />
-          <Text style={styles.description}>
+          <Text color='#313131' size={18} align='center'>
             Tem certeza que deseja desativar?
           </Text>
           <Space height={40} />
-          <View style={styles.buttonWrapper}>
-            <TouchableOpacity
-              style={styles.button}
-              onPress={close}
-              activeOpacity={0.9}>
-              <Text style={styles.closeText}>VOLTAR</Text>
-            </TouchableOpacity>
+          <Row align='center' justify='center'>
+            <Button onPress={close}>
+              <Text color='#313131' size={18} align='center'>
+                VOLTAR
+              </Text>
+            </Button>
             <Space width={10} />
-            <TouchableOpacity
-              style={styles.deactivateButton}
-              onPress={handleDeactivateLocation}
-              activeOpacity={0.9}>
-              <Text style={styles.deactivateText}>DESATIVAR</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
+            <Button confirmButton onPress={handleDeactivateLocation}>
+              <Text color='#fff' size={18} align='center'>
+                DESATIVAR
+              </Text>
+            </Button>
+          </Row>
+        </Col>
+      </Col>
     </Modal>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: 'rgba(0,0,0,0.2)',
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 30,
-  },
-  wrapper: {
-    padding: 30,
-    borderRadius: 20,
-    backgroundColor: '#FF7311',
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  description: {
-    color: '#313131',
-    fontSize: 20,
-    fontFamily: 'Nunito',
-    textAlign: 'center',
-  },
-  buttonWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  button: {
-    flex: 1,
-    padding: 15,
-    borderRadius: 52,
-    backgroundColor: '#fff',
-  },
-  deactivateButton: {
-    flex: 1,
-    padding: 15,
-    borderRadius: 52,
-    backgroundColor: '#f2362e',
-  },
-  deactivateText: {
-    color: '#fff',
-    fontSize: 18,
-    fontFamily: 'Nunito',
-    textAlign: 'center',
-  },
-  closeText: {
-    color: '#313131',
-    fontSize: 18,
-    fontFamily: 'Nunito',
-    textAlign: 'center',
-  },
-});
 
 export default DeactivateModal;
