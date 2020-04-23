@@ -1,4 +1,6 @@
+import { useNavigation } from '@react-navigation/native';
 import React from 'react';
+import { RectButton } from 'react-native-gesture-handler';
 import styled, { css } from 'styled-components/native';
 
 import chat from '../../assets/images/chat.png';
@@ -8,7 +10,7 @@ import Space from '../common/Space';
 import Text from '../common/Text';
 
 const Logo = styled.Image`
-  width: 250px;
+  width: 180px;
 `;
 
 const chatCss = css`
@@ -24,23 +26,27 @@ const ChatLogo = styled.Image`
 `;
 
 const chatInfoCss = css`
-  max-width: 250px;
+  max-width: 220px;
 `;
 
 const Banner = () => {
+  const navigation = useNavigation();
+
   return (
     <>
-      <Space height={50} />
+      <Space height={100} />
       <Logo source={logo} />
-      <Space height={50} />
-      <Row align='center' css={chatCss}>
-        <ChatLogo source={chat} />
-        <Space width={20} />
-        <Text size={18} weight='bold' color='#fff' css={chatInfoCss}>
-          Atendimento online por profissionais de saúde e informações sobre o
-          novo coronavírus.
-        </Text>
-      </Row>
+      <Space height={40} />
+      <RectButton onPress={() => navigation.navigate('Chat')}>
+        <Row align='center' css={chatCss}>
+          <ChatLogo source={chat} />
+          <Space width={20} />
+          <Text size={18} weight='bold' color='#fff' css={chatInfoCss}>
+            Atendimento online por profissionais de saúde e informações sobre o
+            novo coronavírus.
+          </Text>
+        </Row>
+      </RectButton>
     </>
   );
 };

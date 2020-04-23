@@ -1,48 +1,84 @@
-import React from 'react';
-import { View } from 'react-native';
-import styled from 'styled-components/native';
+import { useNavigation } from '@react-navigation/native';
+import { format } from 'date-fns';
+import pt from 'date-fns/locale/pt-BR';
+import React, { useCallback, useMemo } from 'react';
+import styled, { css } from 'styled-components/native';
 
+import twitterLogo from '../../assets/images/twitter.png';
+import Row from '../common/Row';
 import Space from '../common/Space';
 import Text from '../common/Text';
 
-const TweetView = styled.View`
-  width: 100%;
-  background: #eaeeed;
+const TweetView = styled.TouchableOpacity`
   border: 1px solid #5260dd;
   border-radius: 12px;
-  padding: 25px 15px;
+  padding: 15px 15px 5px;
   position: relative;
+  margin-right: 32px;
 `;
 
-const TwitterPicture = styled.Image`
+const Avatar = styled.Image`
   width: 64px;
   height: 64px;
   border-radius: 32px;
   position: absolute;
-  top: -40px;
-  right: 5px;
+  top: -32px;
+  right: -32px;
+`;
+
+const TwitterLogo = styled.Image`
+  width: 16px;
+`;
+
+const tweetCss = css`
+  max-width: 300px;
 `;
 
 const TweetCard = ({ tweet }) => {
-  const date = tweet[0].created_at.substring(4, 7).replace('Apr', 'Abr');
-  const day = tweet[0].created_at.substring(7, 10);
-  const hour = tweet[0].created_at.substring(11, 16);
+  const navigation = useNavigation();
+
+  const handleClick = useCallback(() => {
+    navigation.navigate('GovernatorTweet', { id: tweet.id_str });
+  }, [navigation, tweet]);
+
+  const avatar = useMemo(() => {
+    return tweet.user.profile_image_url_https.replace(
+      '_normal.jpg',
+      '_400x400.jpg',
+    );
+  }, [tweet]);
+
+  const formattedDate = useMemo(() => {
+    return format(
+      new Date(tweet.created_at),
+      "hh:mm aa '-' dd 'de' MMM 'de' yyyy",
+      {
+        locale: pt,
+      },
+    );
+  }, [tweet]);
+
+  const twitterFor = useMemo(() => {
+    return tweet.source.split('>')[1].split('<')[0];
+  }, [tweet]);
 
   return (
-    <TweetView>
-      <TwitterPicture
+    <TweetView onPress={handleClick}>
+      <Avatar
         source={{
-          uri:
-            'https://pbs.twimg.com/profile_images/1242847625365393411/PSBtrs3V_400x400.jpg',
+          uri: avatar,
         }}
       />
-      <View>
-        <Text color='#313131' size={16}>
-          {`"${tweet[0].text}"`}
+      <Text color='#313131' size={16} numberOfLines={4} css={tweetCss}>
+        &quot;{tweet.text}&quot;
+      </Text>
+      <Space height={40} />
+      <Row align='center' justify='space-between'>
+        <Text color='#606060' size={12}>
+          {formattedDate} - {twitterFor}
         </Text>
-        <Space height={20} />
-        <Text color='#606060'>{`${day} de ${date} às ${hour}`}</Text>
-      </View>
+        <TwitterLogo source={twitterLogo} />
+      </Row>
     </TweetView>
   );
 };
