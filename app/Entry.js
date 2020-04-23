@@ -8,6 +8,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { PARTICIPATE } from './constants/storage';
 import { GetStoreData } from './helpers/General';
 import Chat from './modules/chat/Chat';
+import GovernatorTweet from './modules/governatorTweet/GovernatorTweet';
 import HealthyPath from './modules/healthyPath/HealthyPath';
 import Home from './modules/home/Home';
 import UPAs from './modules/UPAs/UPAs';
@@ -64,7 +65,7 @@ const Entry = () => {
 
   return (
     <NavigationContainer>
-      <StatusBar barStyle='dark-content' backgroundColor='#fff' />
+      <StatusBar barStyle='dark-content' backgroundColor='#E9EDEB' />
       <Stack.Navigator
         screenOptions={{
           headerStyle: {
@@ -106,6 +107,14 @@ const Entry = () => {
           component={HealthyPath}
           options={{
             headerTitle: 'Caminho saudável',
+            headerLeft: () => <HeaderLeft />, //eslint-disable-line react/display-name
+          }}
+        />
+        <Stack.Screen
+          name='GovernatorTweet'
+          component={GovernatorTweet}
+          options={{
+            headerTitle: 'Tweet do governador',
             headerLeft: () => <HeaderLeft />, //eslint-disable-line react/display-name
           }}
         />

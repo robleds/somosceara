@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
+import { View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 import styled from 'styled-components/native';
 
+import bgHome from '../../assets/images/bg-home.png';
+import radial from '../../assets/svgs/radial';
 import Space from '../common/Space';
 import Text from '../common/Text';
 import Banner from './Banner';
@@ -12,8 +16,22 @@ const TWITTER_OAUTH2_BEARER =
 
 const Container = styled.ScrollView`
   flex: 1;
-  padding: 10px;
   background: #fff;
+`;
+
+const Bg = styled.Image`
+  position: absolute;
+  top: 0;
+  right: -180px;
+`;
+
+const Radial = styled(SvgXml)`
+  position: absolute;
+  top: -2px;
+  right: 0;
+  left: 0;
+  z-index: -10;
+  height: 100%;
 `;
 
 const Home = () => {
@@ -32,7 +50,7 @@ const Home = () => {
         );
 
         const data = await response.json();
-        setTweet(data);
+        setTweet(data[0]);
       } catch (err) {
         console.log(err);
       }
@@ -43,20 +61,28 @@ const Home = () => {
 
   return (
     <Container>
-      <Banner />
-      <Space height={46} />
-      <Text size={22} weight='bold' color='#313131'>
-        Como podemos te ajudar?
-      </Text>
-      <Space height={36} />
-      <Options />
+      <Bg source={bgHome} />
+      <Radial xml={radial} />
+      <View style={{ paddingHorizontal: 20, paddingVertical: 30 }}>
+        <Banner />
+        <Space height={40} />
+        <Text size={22} weight='bold' color='#313131'>
+          Como podemos te ajudar?
+        </Text>
+        <Space height={20} />
+        <Options />
+        <Space height={40} />
+        <Text size={18} weight='bold' color='#313131'>
+          Mensagem do governador
+        </Text>
+        {tweet && (
+          <>
+            <Space height={20} />
+            <TweetCard tweet={tweet} />
+          </>
+        )}
+      </View>
       <Space height={50} />
-      <Text size={18} weight='bold' color='#313131'>
-        Mensagem do governador
-      </Text>
-      <Space height={10} />
-      {tweet && <TweetCard tweet={tweet} />}
-      <Space height={80} />
     </Container>
   );
 };

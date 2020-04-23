@@ -21,30 +21,21 @@ import LocationServices from '../../services/LocationService';
 import { isPlatformiOS } from '../../Util';
 import Col from '../common/Col';
 import Space from '../common/Space';
-import Text from '../common/Text';
 import DeactivateModal from './DeactivateModal';
+import HealthyPathActions from './HealthyPathActions';
+import HealthyPathInfo from './HealthyPathInfo';
+import Terms from './Terms';
 
 const containerCss = css`
   background: #52df9a;
 `;
 
 const paddingCss = css`
-  padding: 0 40px;
-`;
-
-const termsCss = css`
-  border-bottom-width: 1px;
-  border-bottom-color: #313131;
+  padding: 0 20px;
 `;
 
 const CustomSvg = styled(SvgXml)`
   max-height: 30%;
-`;
-
-const ProtectButton = styled(RectButton)`
-  background: ${props => (props.isActivated ? '#2F4AA7' : '#F1F3F3')};
-  padding: 15px 80px;
-  border-radius: 52px;
 `;
 
 const BackgroundSvg = styled(SvgXml)`
@@ -63,7 +54,8 @@ const PermissionStatusEnum = {
 
 const HealthyPath = () => {
   const [isActivated, setIsActivated] = useState(false);
-  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [deactivateModalIsOpen, setDeactivateModalIsOpen] = useState(false);
+  const [termsModalIsOpen, setTermsModalIsOpen] = useState(false);
   const [locationPermission, setLocationPermission] = useState(
     PermissionStatusEnum.UNKNOWN,
   );
@@ -79,7 +71,6 @@ const HealthyPath = () => {
       locationPermission = PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
     }
     const result = await request(locationPermission);
-
     switch (result) {
       case RESULTS.GRANTED:
         setLocationPermission(PermissionStatusEnum.GRANTED);
@@ -93,7 +84,6 @@ const HealthyPath = () => {
 
   const requestNotification = async () => {
     const { status } = await requestNotifications(['alert', 'badge', 'sound']);
-
     switch (status) {
       case RESULTS.GRANTED:
         setNotificationPermission(PermissionStatusEnum.GRANTED);
@@ -112,7 +102,6 @@ const HealthyPath = () => {
       const granted = await requestLocation();
       if (!granted) return;
     }
-
     if (!(notificationPermission !== PermissionStatusEnum.UNKNOWN)) {
       const granted = await requestNotification();
       if (!granted) return;
@@ -127,7 +116,7 @@ const HealthyPath = () => {
     LocationServices.stop();
     BackgroundTaskServices.stop();
     setIsActivated(false);
-    setModalIsOpen(false);
+    setDeactivateModalIsOpen(false);
   }, []);
 
   useEffect(() => {
@@ -142,48 +131,22 @@ const HealthyPath = () => {
     <Col flex={1} css={containerCss}>
       <BackgroundSvg isTop xml={isActivated ? blueCircle : orangeCircle} />
       <BackgroundSvg xml={isActivated ? blueCircle : orangeCircle} />
-      {modalIsOpen && (
+      {deactivateModalIsOpen && (
         <DeactivateModal
           handleDeactivateLocation={handleDeactivateLocation}
-          close={() => setModalIsOpen(false)}
+          close={() => setDeactivateModalIsOpen(false)}
         />
       )}
+      {termsModalIsOpen && <Terms close={() => setTermsModalIsOpen(false)} />}
       <Col align='center' css={paddingCss}>
         <Space height={50} />
         <CustomSvg xml={isActivated ? activatedSafePaths : safePaths} />
-        <Space height={40} />
-        <Text align='center' size={18}>
-          Você será avisado(a) ao cruzar com alguém com sintomas de COVID-19.
-        </Text>
-        <Space height={20} />
-        <Text align='center' size={18} css={paddingCss}>
-          Fique protegido(a) e ajude a proteger os outros!
-        </Text>
-        <Space height={20} />
-        <RectButton onPress={() => {}}>
-          <Text size={12} css={termsCss}>
-            TERMOS DE USO
-          </Text>
-        </RectButton>
-        <Space height={40} />
-        <ProtectButton
+        <HealthyPathInfo setTermsModalIsOpen={setTermsModalIsOpen} />
+        <HealthyPathActions
           isActivated={isActivated}
-          onPress={handleActivateLocation}>
-          <Text
-            weight='bold'
-            size={18}
-            color={isActivated ? '#F1F3F3' : '#2F4AA7'}>
-            {isActivated ? 'Protegido!' : 'Proteger'}
-          </Text>
-        </ProtectButton>
-        {isActivated && (
-          <>
-            <Space height={30} />
-            <TouchableOpacity onPress={() => setModalIsOpen(true)}>
-              <Text size={12}>DESATIVAR E APAGAR DADOS</Text>
-            </TouchableOpacity>
-          </>
-        )}
+          handleActivateLocation={handleActivateLocation}
+          setDeactivateModalIsOpen={setDeactivateModalIsOpen}
+        />
         <Space height={50} />
       </Col>
     </Col>

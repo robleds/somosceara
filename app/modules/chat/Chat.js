@@ -1,23 +1,14 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
 import { WebView } from 'react-native-webview';
+
+import Loading from '../common/Loading';
 
 const Chat = () => {
   const [loading, setLoading] = useState(true);
 
   return (
     <>
-      {loading && (
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: '#fff',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
-          <ActivityIndicator size='large' color='#52df9a' />
-        </View>
-      )}
+      {loading && <Loading />}
       <WebView
         style={{ display: loading ? 'none' : 'flex' }}
         onLoad={() => setLoading(false)}
