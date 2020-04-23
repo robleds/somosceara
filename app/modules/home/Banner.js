@@ -34,7 +34,7 @@ const Banner = () => {
 
   return (
     <>
-      <Space height={100} />
+      <Space height={70} />
       <Logo source={logo} />
       <Space height={40} />
       <RectButton onPress={() => navigation.navigate('Chat')}>

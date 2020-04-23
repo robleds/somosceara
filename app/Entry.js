@@ -106,7 +106,7 @@ const Entry = () => {
           name='HealthyPath'
           component={HealthyPath}
           options={{
-            headerTitle: 'Caminho saudável',
+            headerTitle: 'Caminho Saudável',
             headerLeft: () => <HeaderLeft />, //eslint-disable-line react/display-name
           }}
         />

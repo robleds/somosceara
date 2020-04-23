@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
+// import { SvgXml } from 'react-native-svg';
 import styled from 'styled-components/native';
 
 import bgHome from '../../assets/images/bg-home.png';
-import radial from '../../assets/svgs/radial';
+// import radial from '../../assets/svgs/radial';
 import Space from '../common/Space';
 import Text from '../common/Text';
 import Banner from './Banner';
@@ -16,7 +16,7 @@ const TWITTER_OAUTH2_BEARER =
 
 const Container = styled.ScrollView`
   flex: 1;
-  background: #fff;
+  background: #eaedec;
 `;
 
 const Bg = styled.Image`
@@ -25,14 +25,14 @@ const Bg = styled.Image`
   right: -180px;
 `;
 
-const Radial = styled(SvgXml)`
-  position: absolute;
-  top: -2px;
-  right: 0;
-  left: 0;
-  z-index: -10;
-  height: 100%;
-`;
+// const Radial = styled(SvgXml)`
+//   position: absolute;
+//   top: -2px;
+//   right: 0;
+//   left: 0;
+//   z-index: -10;
+//   height: 100%;
+// `;
 
 const Home = () => {
   const [tweet, setTweet] = React.useState(null);
@@ -62,7 +62,7 @@ const Home = () => {
   return (
     <Container>
       <Bg source={bgHome} />
-      <Radial xml={radial} />
+      {/*<Radial xml={radial} />*/}
       <View style={{ paddingHorizontal: 20, paddingVertical: 30 }}>
         <Banner />
         <Space height={40} />

@@ -9,7 +9,7 @@ import Text from '../common/Text';
 const ProtectButton = styled(RectButton)`
   background: ${props => (props.isActivated ? '#2F4AA7' : '#F1F3F3')};
   padding: 15px 80px;
-  border-radius: 52px;
+  border-radius: 30px;
 `;
 
 const HealthyPathActions = ({
