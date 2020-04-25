@@ -122,9 +122,11 @@ export class LocationData {
       console.log('[INFO] saved location:', data);
 
       LocationAPI.post('geolocation', JSON.stringify(data), {
+        headers: { 'Content-Type': 'application/json' },
         auth: {
-          username: '',
-          password: '',
+          username: '98b3af6c-5028-40a4-b6b6-ee06885ef46b',
+          password:
+            '5KARzrdgeg9UEPKz7c2VPfd2TBrPgZsMJTxLL7X6HeP3reZzsZSqW87PbHqDF8LA',
         },
       })
         .then(() => {
