@@ -90,7 +90,7 @@ const Entry = () => {
           name='Chat'
           component={Chat}
           options={{
-            headerTitle: 'Atendimento de Saúde',
+            headerTitle: 'Atendimento Online 24h',
             headerLeft: () => <HeaderLeft />, //eslint-disable-line react/display-name
           }}
         />

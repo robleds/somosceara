@@ -21,7 +21,7 @@ import Space from '../components/Space';
 
 const options = [
   {
-    label: 'Atendimento de Saúde',
+    label: 'Atendimento Online 24h',
     route: 'Chat',
     img: health,
   },
